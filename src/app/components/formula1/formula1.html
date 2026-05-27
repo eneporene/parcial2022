@@ -1,16 +1,15 @@
 
 <div class="container my-2">
-    <div class="col-md-4">
-            <select class="form-select" aria-label="Default select example" [(ngModel)]="anio">
-                <option selected>Seleccione un año...</option>
-                <option *ngFor="let anio of anios" [value]="">
-                    {{anio}}
+    <div class="col-md-4 col-lg-12">
+        <select class="form-select" aria-label="Default select example" [(ngModel)]="anio">
+                <option value="" selected>Seleccione un año...</option>
+                <option *ngFor="let a of anios" [value]="a">
+                    {{a}}
                 </option>
-            </select>
-
-            <button class="btn btn-primary m-2" (click)="consultarInformacion()">
-                Consultar
-            </button>
+        </select>
+        <button class="btn btn-primary m-2" (click)="consultarInformacion()">
+            Consultar
+        </button>
 
             <table class="table">
                 <thead>
@@ -29,7 +28,7 @@
                             <div *ngFor="let session of carrera.sessions">
                                 {{session.id}} - 
                             {{session.session_name}} - 
-                            <button class="btn btn-primary m-2" >
+                            <button class="btn btn-primary m-2" (click)="consultarSesiones(session.id)" data-bs-toggle="modal" data-bs-target="#exampleModal">
                                 Ver posiciones
                             </button>
                             
@@ -40,5 +39,25 @@
                 </tbody>
             </table>
             
-    </div>
+            <!-- Modal -->
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="exampleModalLabel">Posiciones</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <pre>{{sesiones|json}}</pre>
+                        <div class="modal-body" *ngFor="let sesion of sesiones?.results?.drivers">
+                            <p>Nombre: {{sesion.name}} Posicion: {{sesion.position}}</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary">Save changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
 </div>

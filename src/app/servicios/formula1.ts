@@ -15,10 +15,20 @@ export class Formula1Service {
         headers: new HttpHeaders({
           'Content-Type': 'application/json',
           'x-rapidapi-host': 'f1-live-motorsport-data.p.rapidapi.com',
-          'x-rapidapi-key': '54ca09fedbmsh798cd2515bc34b5p1ac5b2jsn8d4150a4b076' ,
+          'x-rapidapi-key': '3ed0e91dfcmsh5b28cc376b059adp1e07f7jsn4e35f9030367' ,
         }),
       }
       return this.http.get(`https://f1-live-motorsport-data.p.rapidapi.com/races/${anio}`, httpOptions);
+  }
 
+  getSesiones(idSesion :number): Observable<any> {
+      let httpOptions = {
+        headers: new HttpHeaders({
+          'Content-Type': 'application/json',
+          'x-rapidapi-host': 'f1-live-motorsport-data.p.rapidapi.com',
+          'x-rapidapi-key': '3ed0e91dfcmsh5b28cc376b059adp1e07f7jsn4e35f9030367' ,
+        }),
+      }
+      return this.http.get(`https://f1-live-motorsport-data.p.rapidapi.com/session/${idSesion}`, httpOptions);
   }
 }

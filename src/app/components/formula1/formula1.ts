@@ -12,6 +12,8 @@ import { FormsModule } from '@angular/forms';
 export class Formula1 {
   carreras: any = {};
 
+  sesiones: any = {};
+
   anios = [ 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
   anio: number = 0;
 
@@ -31,6 +33,15 @@ export class Formula1 {
     );
   }
 
-  
-
+  consultarSesiones(idSesion: number) {
+    this.formula1Service.getSesiones(idSesion).subscribe(
+      (result:any) => {
+        this.sesiones = result;
+        console.log(this.sesiones);
+      },
+      (error:any) => {
+        console.log(error);
+      }
+    );
+  }
 }
